@@ -1,4 +1,5 @@
 "ID","NOME","CARGA_HORARIA","INSTRUTOR","STATUS"
-"6b119995a72905f8e10c0462","Desenvolvimento Back-End",40,"Felipe","Ativo"
-"6b11999fa72905f8e10c0464","Desenvolvimento Back-End",40,"Myguel","Ativo"
-"6b119ac0a72905f8e10c046e","Desenvolvimento Back-End",40,"Felipe","Ativo"
+"6b097db9546cf83aef9dda33","PBE",180,"Irineu Moura","Ativo"
+"6b094383546cf83aef9dda25","Banco de dados",80,"Cristiano","Ativo"
+"6af5c99e6e04420943203257","Desenvolvimento Back-End Avançado",60,"Felipe","Inativo"
+"6af5cb8fd45c5a903e1f6992","Banco de Dados com MongoDB",30,"Myguel","Ativo"
