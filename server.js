@@ -7,7 +7,6 @@ const conectarBanco = require('./src/config/database');
 const Curso = require('./src/models/Curso');
 const Matricula = require('./src/models/Matricula');
 
-
 const cursoRoutes = require('./src/routes/cursoRoutes');
 const matriculasRoutes = require('./src/routes/matriculaRoutes');
 
@@ -21,7 +20,6 @@ app.use(express.json());
 // [FLUXO] Rotas da API
 app.use('/cursos', cursoRoutes);
 app.use('/matriculas', matriculasRoutes);
-
 
 // [FLUXO] Endpoint de indicadores gerais do sistema
 app.get('/api/v1/dashboard', async (req, res) => {
@@ -88,22 +86,15 @@ app.get('/api/v1/dashboard', async (req, res) => {
     }
 });
 
-// Inicialização do servidor
-conectarBanco().then(() => {
-    app.listen(PORT, () => {
-        console.log(`[Binario Cursos] Servidor rodando na porta ${PORT}`);
-    });
-
 // [FLUXO] Conecta ao banco e inicia o servidor
 conectarBanco()
-	.then(() => {
-		app.listen(PORT, () => {
-            		console.log(`[Binario Cursos] Servidor rodando na porta ${PORT}`);
+    .then(() => {
+        app.listen(PORT, () => {
+            console.log(`[Binario Cursos] Servidor rodando na porta ${PORT}`);
         });
     })
-	.catch((erro) => {
-	// [ERRO] Falha ao conectar ou iniciar a aplicação
-		console.error('[ERRO] Falha ao conectar ao banco:', erro.message);
-		process.exit(1);
-
-});
+    .catch((erro) => {
+        // [ERRO] Falha ao conectar ou iniciar a aplicação
+        console.error('[ERRO] Falha ao conectar ao banco:', erro.message);
+        process.exit(1);
+    });
