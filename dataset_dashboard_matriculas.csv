@@ -1,0 +1,8 @@
+﻿ID,ALUNO,EMAIL,CURSO_ID,DATA_MATRICULA,STATUS
+"6b12dc50e49c3be081576e86","Miguel Bernardo","miguel.bernardo@gmail.com","6b094383546cf83aef9dda25","2026-12-04T15:29:20.426Z","TRANCADA"
+"6b1181ede20e41259f19d99a","Lana","lanachances127@gmail.com","6b118187e20e41259f19d998","2026-12-03T14:51:25.545Z","ATIVA"
+"6b117eb1e20e41259f19d990","Fernando Lisboa","fernando.l.silva@gmail.com","6af5cb8fd45c5a903e1f6992","2026-12-03T14:37:37.334Z","ATIVA"
+"6b09af5dd824fae45b89e862","Kenzo","kenzo@gmail.com","6b097db9546cf83aef9dda33","2026-11-27T16:27:09.451Z","CONCLUIDA"
+"6b09af48d824fae45b89e85e","Fernando","fer@gmail.com","6b097db9546cf83aef9dda33","2026-11-27T16:26:48.281Z","ATIVA"
+"6af5cbf4d45c5a903e1f6998","Myguel","myguel@gmail.com","6af5cb8fd45c5a903e1f6992","2026-11-12T14:23:48.592Z","SUSPENSA"
+"6af5cbcbd45c5a903e1f6996","Felipe","felipe@gmail.com","6af5c99e6e04420943203257","2026-11-12T14:23:07.919Z","CONCLUIDA"

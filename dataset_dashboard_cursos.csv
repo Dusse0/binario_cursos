@@ -1,0 +1,7 @@
+﻿ID,NOME,CATEGORIA,CARGA_HORARIA,INSTRUTOR,STATUS
+"6b097db9546cf83aef9dda33","PBE","A","180","Irineu Moura","Ativo"
+"6b12dcc4e49c3be081576e9e","Banco de Dados","Dados","180","Guedes","Ativo"
+"6b094383546cf83aef9dda25","Banco de dados","Dados","80","Cristiano","Ativo"
+"6af5c99e6e04420943203257","Desenvolvimento Back-End Avançado","Programação","60","Felipe","Inativo"
+"6af5cb8fd45c5a903e1f6992","Banco de Dados com MongoDB","Banco de Dados","30","Myguel","Ativo"
+"6b118187e20e41259f19d998","Front-End","De frente né","1","Goat","Ativo"
