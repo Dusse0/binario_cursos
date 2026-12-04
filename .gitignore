@@ -1,3 +1,24 @@
+cat >> .gitignore <<'EOF'
+
+# Dependencias
 node_modules/
+venv/
+.venv/
+
+# Python
+__pycache__/
+*.py[cod]
+
+# Arquivos sensiveis
 .env
-resultado_execucao.log
+.env.*
+!.env.example
+
+# Arquivos temporarios
+*.swp
+*.swo
+
+# Build
+dist/
+build/
+EOF
