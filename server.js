@@ -3,7 +3,7 @@ require('dotenv').config();
 const express = require('express');
 const cors = require('cors');
 const conectarBanco = require('./src/config/database');
-
+const path = require('path');
 const Curso = require('./src/models/Curso');
 const Matricula = require('./src/models/Matricula');
 
@@ -16,7 +16,7 @@ const PORT = process.env.PORT || 1129;
 // [FLUXO] Middlewares de entrada de dados
 app.use(cors());
 app.use(express.json());
-
+app.use('/dashboard', express.static(path.join(__dirname, 'public', 'dashboard')));
 // [FLUXO] Rotas da API
 app.use('/cursos', cursoRoutes);
 app.use('/matriculas', matriculasRoutes);

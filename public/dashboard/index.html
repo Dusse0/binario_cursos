@@ -1,0 +1,225 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0D1C2B">
+  <meta name="description" content="Painel de acompanhamento de cursos e matrículas da Binário Cursos.">
+  <title>Visão geral | Binário Cursos</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Sora:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/chart.js@4.4.8/dist/chart.umd.min.js"></script>
+  <script defer src="js/api.js"></script>
+  <script defer src="js/charts.js"></script>
+  <script defer src="js/dashboard.js"></script>
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" aria-label="Navegação principal">
+      <a class="brand" href="#overview" aria-label="Binário Cursos, início">
+        <span class="brand-mark" aria-hidden="true">
+          <i></i><i></i><i></i><i></i>
+        </span>
+        <span class="brand-name">binário<span>cursos</span></span>
+      </a>
+
+      <div class="sidebar-caption">ESPAÇO DE GESTÃO</div>
+      <nav class="side-nav">
+        <a class="nav-link is-active" href="#overview">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.5"/></svg>
+          <span>Visão geral</span>
+        </a>
+        <a class="nav-link" href="#courses">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v16H6.5A2.5 2.5 0 0 0 4 21V5.5Z"/><path d="M4 17.5A2.5 2.5 0 0 1 6.5 15H20M8 7h8M8 10h6"/></svg>
+          <span>Cursos</span>
+        </a>
+        <a class="nav-link" href="#enrollments">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.25"/><path d="M3 20v-1.2A4.8 4.8 0 0 1 7.8 14h2.4a4.8 4.8 0 0 1 4.8 4.8V20M16 5.2a3.3 3.3 0 0 1 0 6.4M17 14.2a4.7 4.7 0 0 1 4 4.6V20"/></svg>
+          <span>Matrículas</span>
+        </a>
+      </nav>
+
+      <div class="sidebar-bottom">
+        <div class="connection-card">
+          <span class="connection-dot" id="connectionDot"></span>
+          <div>
+            <strong id="connectionLabel">Aguardando conexão</strong>
+            <small id="connectionDetail">Consultando a API</small>
+          </div>
+        </div>
+        <div class="sidebar-footnote">Binário Cursos<br>Plataforma de gestão acadêmica</div>
+      </div>
+    </aside>
+
+    <main class="main-content">
+      <header class="topbar">
+        <div class="breadcrumb"><span>Binário Cursos</span><span class="crumb-separator">/</span><strong>Painel</strong></div>
+        <div class="topbar-actions">
+          <span class="last-update" id="lastUpdated">Ainda não atualizado</span>
+          <button class="button button-primary" id="refreshButton" type="button">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 7v5h-5M4.5 17A8 8 0 0 0 18 19l2-2M4 12a8 8 0 0 1 13.5-5L20 9"/></svg>
+            <span>Atualizar dados</span>
+          </button>
+        </div>
+      </header>
+
+      <section class="hero-section page-section" id="overview" aria-labelledby="pageTitle">
+        <div class="hero-copy">
+          <p class="eyebrow"><span class="eyebrow-line"></span> ACOMPANHAMENTO ACADÊMICO</p>
+          <h1 id="pageTitle">O percurso da<br><em>aprendizagem.</em></h1>
+          <p class="hero-description">Uma leitura clara dos cursos, das matrículas e do movimento da comunidade Binário.</p>
+        </div>
+        <div class="hero-aside" aria-label="Resumo do painel">
+          <div class="hero-aside-top"><span class="hero-orbit" aria-hidden="true"><i></i><i></i><i></i></span><span>VISÃO DO MOMENTO</span></div>
+          <p>Os dados são consultados diretamente na API do projeto.</p>
+          <span class="hero-endpoint">/api/v1/dashboard</span>
+        </div>
+      </section>
+
+      <section class="metrics-strip" aria-label="Indicadores principais">
+        <article class="metric-item">
+          <div class="metric-heading"><span class="metric-symbol symbol-book" aria-hidden="true">▤</span><span>Cursos cadastrados</span></div>
+          <strong class="metric-value" id="totalCourses">—</strong>
+          <span class="metric-note">Catálogo completo</span>
+        </article>
+        <article class="metric-item metric-highlight">
+          <div class="metric-heading"><span class="metric-symbol symbol-pulse" aria-hidden="true">⌁</span><span>Cursos ativos</span></div>
+          <strong class="metric-value" id="activeCourses">—</strong>
+          <span class="metric-note" id="activeCoursesNote">Disponíveis no catálogo</span>
+        </article>
+        <article class="metric-item">
+          <div class="metric-heading"><span class="metric-symbol symbol-people" aria-hidden="true">◉</span><span>Matrículas</span></div>
+          <strong class="metric-value" id="totalEnrollments">—</strong>
+          <span class="metric-note">Registros realizados</span>
+        </article>
+        <article class="metric-item">
+          <div class="metric-heading"><span class="metric-symbol symbol-check" aria-hidden="true">✓</span><span>Concluídas</span></div>
+          <strong class="metric-value" id="completedEnrollments">—</strong>
+          <span class="metric-note" id="completionNote">Matrículas finalizadas</span>
+        </article>
+      </section>
+
+      <section class="analysis-grid page-section" aria-label="Distribuição dos dados">
+        <article class="panel category-panel">
+          <div class="panel-heading">
+            <div>
+              <p class="panel-kicker">CATÁLOGO</p>
+              <h2>Cursos por categoria</h2>
+            </div>
+            <span class="panel-index">01</span>
+          </div>
+          <p class="panel-description">Como as áreas de conhecimento estão distribuídas.</p>
+          <div class="chart-wrap category-chart-wrap"><canvas id="categoryChart" role="img" aria-label="Gráfico de cursos por categoria"></canvas></div>
+          <p class="chart-empty" id="categoryEmpty" hidden>Não há cursos cadastrados para agrupar por categoria.</p>
+        </article>
+
+        <article class="panel status-panel">
+          <div class="panel-heading">
+            <div>
+              <p class="panel-kicker">MATRÍCULAS</p>
+              <h2>Situação dos alunos</h2>
+            </div>
+            <span class="panel-index">02</span>
+          </div>
+          <p class="panel-description">Distribuição conforme o status registrado na API.</p>
+          <div class="status-chart-layout">
+            <div class="chart-wrap doughnut-wrap"><canvas id="statusChart" role="img" aria-label="Gráfico de matrículas por status"></canvas><div class="doughnut-center"><strong id="statusChartTotal">—</strong><span>matrículas</span></div></div>
+            <div class="legend-list" id="statusLegend" aria-label="Legenda dos status"></div>
+          </div>
+          <p class="chart-empty" id="statusEmpty" hidden>Ainda não há matrículas registradas.</p>
+        </article>
+      </section>
+
+      <section class="panel trend-panel page-section">
+        <div class="panel-heading trend-heading">
+          <div>
+            <p class="panel-kicker">MOVIMENTO</p>
+            <h2>Ritmo das matrículas</h2>
+          </div>
+          <span class="trend-context">Últimos 6 meses</span>
+        </div>
+        <p class="panel-description">Quantidade de matrículas registradas por mês, usando a data de matrícula.</p>
+        <div class="chart-wrap trend-chart-wrap"><canvas id="trendChart" role="img" aria-label="Gráfico de matrículas por mês"></canvas></div>
+        <p class="chart-empty" id="trendEmpty" hidden>Não há matrículas registradas nos últimos seis meses.</p>
+      </section>
+
+      <section class="lower-grid page-section" aria-label="Cursos em destaque">
+        <article class="panel ranking-panel">
+          <div class="panel-heading">
+            <div>
+              <p class="panel-kicker">ADESÃO</p>
+              <h2>Cursos mais procurados</h2>
+            </div>
+            <span class="panel-index">03</span>
+          </div>
+          <p class="panel-description">Ranking calculado pela quantidade de matrículas vinculadas a cada curso.</p>
+          <div class="ranking-list" id="rankingList"></div>
+          <p class="chart-empty" id="rankingEmpty" hidden>Não há cursos ou matrículas suficientes para montar o ranking.</p>
+        </article>
+        <article class="panel snapshot-panel">
+          <div class="panel-heading">
+            <div>
+              <p class="panel-kicker">RESUMO DO CATÁLOGO</p>
+              <h2>Saúde dos cursos</h2>
+            </div>
+          </div>
+          <div class="health-number"><strong id="inactiveCourses">—</strong><span>cursos inativos</span></div>
+          <div class="health-track" aria-label="Proporção de cursos ativos"><span id="activeTrack"></span></div>
+          <div class="health-legend"><span><i class="legend-dot dot-active"></i> Ativos <b id="activeShare">—</b></span><span><i class="legend-dot dot-inactive"></i> Inativos <b id="inactiveShare">—</b></span></div>
+          <div class="snapshot-note"><span class="snapshot-note-mark">i</span><p>O status do curso é definido no cadastro e pode ser alterado pela API.</p></div>
+        </article>
+      </section>
+
+      <section class="data-section page-section" id="courses" aria-labelledby="coursesTitle">
+        <div class="section-heading">
+          <div>
+            <p class="panel-kicker">BASE DE DADOS</p>
+            <h2 id="coursesTitle">Cursos cadastrados</h2>
+            <p>Consulte os cursos disponíveis no catálogo.</p>
+          </div>
+          <span class="section-count" id="coursesCount">0 registros</span>
+        </div>
+        <div class="table-toolbar">
+          <label class="search-field"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 4.5 4.5"/></svg><input id="courseSearch" type="search" placeholder="Buscar curso, categoria ou instrutor" autocomplete="off"></label>
+          <label class="select-field"><span class="sr-only">Filtrar cursos por status</span><select id="courseStatusFilter"><option value="todos">Todos os status</option><option value="Ativo">Ativos</option><option value="Inativo">Inativos</option></select></label>
+        </div>
+        <div class="table-frame">
+          <table>
+            <thead><tr><th>Curso</th><th>Categoria</th><th>Instrutor</th><th>Carga horária</th><th>Status</th></tr></thead>
+            <tbody id="coursesTableBody"><tr><td colspan="5" class="table-message">Carregando cursos…</td></tr></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="data-section page-section" id="enrollments" aria-labelledby="enrollmentsTitle">
+        <div class="section-heading">
+          <div>
+            <p class="panel-kicker">BASE DE DADOS</p>
+            <h2 id="enrollmentsTitle">Matrículas recentes</h2>
+            <p>Alunos, cursos vinculados e situação de cada matrícula.</p>
+          </div>
+          <span class="section-count" id="enrollmentsCount">0 registros</span>
+        </div>
+        <div class="table-toolbar">
+          <label class="search-field"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 4.5 4.5"/></svg><input id="enrollmentSearch" type="search" placeholder="Buscar aluno, e-mail ou curso" autocomplete="off"></label>
+          <label class="select-field"><span class="sr-only">Filtrar matrículas por status</span><select id="enrollmentStatusFilter"><option value="todos">Todos os status</option><option value="ATIVA">Ativas</option><option value="TRANCADA">Trancadas</option><option value="CANCELADA">Canceladas</option><option value="SUSPENSA">Suspensas</option><option value="CONCLUIDA">Concluídas</option></select></label>
+        </div>
+        <div class="table-frame">
+          <table>
+            <thead><tr><th>Aluno</th><th>E-mail</th><th>Curso</th><th>Data</th><th>Status</th></tr></thead>
+            <tbody id="enrollmentsTableBody"><tr><td colspan="5" class="table-message">Carregando matrículas…</td></tr></tbody>
+          </table>
+        </div>
+      </section>
+
+      <footer class="page-footer">
+        <span>Binário Cursos <b>·</b> Painel de gestão</span>
+        <span>Dados fornecidos pela API local</span>
+      </footer>
+    </main>
+  </div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+</body>
+</html>
